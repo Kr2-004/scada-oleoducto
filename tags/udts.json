@@ -1,0 +1,220 @@
+{
+  "tags": [
+    {
+      "name": "Pump",
+      "parameters": {
+        "CmdCoil": {
+          "dataType": "String"
+        },
+        "Device": {
+          "dataType": "String"
+        },
+        "FaultDI": {
+          "dataType": "String"
+        },
+        "RunDI": {
+          "dataType": "String"
+        }
+      },
+      "tagType": "UdtType",
+      "tags": [
+        {
+          "alarms": [
+            {
+              "name": "Fault",
+              "priority": "Medium",
+              "setpointA": 1.0,
+              "timeOnDelaySeconds": 0.0
+            }
+          ],
+          "dataType": "Boolean",
+          "historicalDeadbandStyle": "Discrete",
+          "historyEnabled": true,
+          "historyProvider": "PipeCom_Historian",
+          "name": "Fault",
+          "opcItemPath": {
+            "bindType": "parameter",
+            "binding": "[{Device}]{FaultDI}"
+          },
+          "opcServer": "Ignition OPC UA Server",
+          "tagType": "AtomicTag",
+          "valueSource": "opc"
+        },
+        {
+          "dataType": "Boolean",
+          "name": "Cmd",
+          "opcItemPath": {
+            "bindType": "parameter",
+            "binding": "[{Device}]{CmdCoil}"
+          },
+          "opcServer": "Ignition OPC UA Server",
+          "tagType": "AtomicTag",
+          "valueSource": "opc"
+        },
+        {
+          "dataType": "Float4",
+          "name": "RunHours",
+          "tagType": "AtomicTag",
+          "valueSource": "memory"
+        },
+        {
+          "alarms": [
+            {
+              "name": "Mismatch",
+              "priority": "Medium",
+              "setpointA": 1.0,
+              "timeOnDelaySeconds": 10.0
+            }
+          ],
+          "dataType": "Boolean",
+          "expression": "{[.]Cmd} !\u003d {[.]Run}",
+          "name": "Mismatch",
+          "tagType": "AtomicTag",
+          "valueSource": "expr"
+        },
+        {
+          "dataType": "Boolean",
+          "historicalDeadbandStyle": "Discrete",
+          "historyEnabled": true,
+          "historyProvider": "PipeCom_Historian",
+          "name": "Run",
+          "opcItemPath": {
+            "bindType": "parameter",
+            "binding": "[{Device}]{RunDI}"
+          },
+          "opcServer": "Ignition OPC UA Server",
+          "tagType": "AtomicTag",
+          "valueSource": "opc"
+        }
+      ]
+    },
+    {
+      "name": "Transmitter",
+      "parameters": {
+        "Address": {
+          "dataType": "String"
+        },
+        "Device": {
+          "dataType": "String"
+        },
+        "MaxRange": {
+          "dataType": "Float"
+        },
+        "TagGroup": {
+          "dataType": "String"
+        },
+        "Unit": {
+          "dataType": "String"
+        }
+      },
+      "tagType": "UdtType",
+      "tags": [
+        {
+          "dataType": "Float4",
+          "name": "SP_H",
+          "tagType": "AtomicTag",
+          "value": 1.0,
+          "valueSource": "memory"
+        },
+        {
+          "dataType": "Float4",
+          "name": "SP_LL",
+          "tagType": "AtomicTag",
+          "value": 1.0,
+          "valueSource": "memory"
+        },
+        {
+          "alarms": [
+            {
+              "deadband": 1.0,
+              "deadbandMode": "Percent",
+              "displayPath": "",
+              "mode": "AboveValue",
+              "name": "High",
+              "priority": "High",
+              "setpointA": {
+                "bindType": "Expression",
+                "value": "{[.]SP_H}"
+              },
+              "timeOnDelaySeconds": 5.0
+            },
+            {
+              "deadband": 1.0,
+              "deadbandMode": "Percent",
+              "displayPath": "",
+              "mode": "AboveValue",
+              "name": "High-High",
+              "priority": "Critical",
+              "setpointA": {
+                "bindType": "Expression",
+                "value": "{[.]SP_HH}"
+              },
+              "timeOnDelaySeconds": 5.0
+            },
+            {
+              "deadband": 1.0,
+              "deadbandMode": "Percent",
+              "displayPath": "",
+              "mode": "BelowValue",
+              "name": "Low",
+              "priority": "Medium",
+              "setpointA": {
+                "bindType": "Expression",
+                "value": "{[.]SP_L}"
+              },
+              "timeOnDelaySeconds": 5.0
+            },
+            {
+              "deadband": 1.0,
+              "deadbandMode": "Percent",
+              "displayPath": "",
+              "mode": "BelowValue",
+              "name": "Low-Low",
+              "priority": "High",
+              "setpointA": {
+                "bindType": "Expression",
+                "value": "{[.]SP_LL}"
+              },
+              "timeOnDelaySeconds": 5.0
+            }
+          ],
+          "dataType": "Float4",
+          "historicalDeadband": 0.5,
+          "historicalDeadbandMode": "Percent",
+          "historicalDeadbandStyle": "Analog_Compressed",
+          "historyEnabled": true,
+          "historyMaxAge": 60,
+          "historyMaxAgeUnits": "SEC",
+          "historyProvider": "PipeCom_Historian",
+          "name": "PV",
+          "opcItemPath": {
+            "bindType": "parameter",
+            "binding": "[{Device}]{Address}"
+          },
+          "opcServer": "Ignition OPC UA Server",
+          "tagGroup": {
+            "bindType": "parameter",
+            "binding": "{TagGroup}"
+          },
+          "tagType": "AtomicTag",
+          "valueSource": "opc"
+        },
+        {
+          "dataType": "Float4",
+          "name": "SP_L",
+          "tagType": "AtomicTag",
+          "value": 1.0,
+          "valueSource": "memory"
+        },
+        {
+          "dataType": "Float4",
+          "name": "SP_HH",
+          "tagType": "AtomicTag",
+          "value": 1.0,
+          "valueSource": "memory"
+        }
+      ],
+      "typeId": ""
+    }
+  ]
+}

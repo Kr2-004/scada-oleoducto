@@ -15,7 +15,7 @@ import time
 MODBUS_PORT = 5020
 MQTT_HOST, MQTT_PORT = "localhost", 1883
 MQTT_TOPIC = "oleoducto/TE-01"
-ACELERACION = 60      # 1 s real = 60 s de proceso
+ACELERACION = 300      # 1 s real = 60 s de proceso
 PERIODO = 1.0         # segundos entre calculos
 
 # ---- Mapa Modbus de PS-01 (offset base 0; direccion Modbus = offset + 1) ----
