@@ -3,6 +3,43 @@
   "tagType": "Folder",
   "tags": [
     {
+      "name": "Line",
+      "tagType": "Folder",
+      "tags": [
+        {
+          "dataType": "Float4",
+          "defaultValue": 0,
+          "name": "Imbalance",
+          "tagType": "AtomicTag",
+          "value": -0.022127416,
+          "valueSource": "memory"
+        },
+        {
+          "dataType": "Int4",
+          "defaultValue": 0,
+          "name": "Count",
+          "tagType": "AtomicTag",
+          "value": 0,
+          "valueSource": "memory"
+        },
+        {
+          "alarms": [
+            {
+              "name": "Possible Leak",
+              "priority": "Critical",
+              "setpointA": 1.0
+            }
+          ],
+          "dataType": "Boolean",
+          "defaultValue": 0,
+          "name": "Leak",
+          "tagType": "AtomicTag",
+          "value": false,
+          "valueSource": "memory"
+        }
+      ]
+    },
+    {
       "name": "TE-01",
       "tagType": "Folder",
       "tags": [
@@ -335,7 +372,8 @@
           "tags": [
             {
               "name": "RunHours",
-              "tagType": "AtomicTag"
+              "tagType": "AtomicTag",
+              "value": 0.0
             },
             {
               "name": "Cmd",
@@ -362,6 +400,14 @@
       "name": "Testing Tags",
       "tagType": "Folder",
       "tags": [
+        {
+          "dataType": "Boolean",
+          "name": "Test_Leak",
+          "opcItemPath": "[PS01]C10",
+          "opcServer": "Ignition OPC UA Server",
+          "tagType": "AtomicTag",
+          "valueSource": "opc"
+        },
         {
           "name": "MQTT",
           "tagType": "Folder",
