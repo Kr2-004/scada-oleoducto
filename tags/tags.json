@@ -9,14 +9,20 @@
         {
           "dataType": "Float4",
           "defaultValue": 0,
+          "historicalDeadbandStyle": "Analog_Compressed",
+          "historyEnabled": true,
+          "historyProvider": "PipeCom_Historian",
           "name": "Imbalance",
           "tagType": "AtomicTag",
-          "value": -0.022127416,
+          "value": -0.016404128,
           "valueSource": "memory"
         },
         {
           "dataType": "Int4",
           "defaultValue": 0,
+          "historicalDeadbandStyle": "Discrete",
+          "historyEnabled": true,
+          "historyProvider": "PipeCom_Historian",
           "name": "Count",
           "tagType": "AtomicTag",
           "value": 0,
@@ -32,6 +38,9 @@
           ],
           "dataType": "Boolean",
           "defaultValue": 0,
+          "historicalDeadbandStyle": "Discrete",
+          "historyEnabled": true,
+          "historyProvider": "PipeCom_Historian",
           "name": "Leak",
           "tagType": "AtomicTag",
           "value": false,
@@ -45,6 +54,11 @@
       "tags": [
         {
           "dataType": "Float4",
+          "historicalDeadband": 0.5,
+          "historicalDeadbandMode": "Percent",
+          "historicalDeadbandStyle": "Analog_Compressed",
+          "historyEnabled": true,
+          "historyProvider": "PipeCom_Historian",
           "name": "PT_201",
           "sourceTagPath": "[MQTT Engine]oleoducto/TE-01/PT_201",
           "tagType": "AtomicTag",
@@ -52,6 +66,11 @@
         },
         {
           "dataType": "Float4",
+          "historicalDeadband": 0.5,
+          "historicalDeadbandMode": "Percent",
+          "historicalDeadbandStyle": "Analog_Compressed",
+          "historyEnabled": true,
+          "historyProvider": "PipeCom_Historian",
           "name": "FT_201",
           "sourceTagPath": "[MQTT Engine]oleoducto/TE-01/FT_201",
           "tagType": "AtomicTag",
@@ -59,6 +78,8 @@
         },
         {
           "dataType": "Float4",
+          "historyEnabled": true,
+          "historyProvider": "PipeCom_Historian",
           "name": "LT_201",
           "sourceTagPath": "[MQTT Engine]oleoducto/TE-01/LT_201",
           "tagType": "AtomicTag",
@@ -66,6 +87,8 @@
         },
         {
           "dataType": "Float4",
+          "historyEnabled": true,
+          "historyProvider": "PipeCom_Historian",
           "name": "FQ_201",
           "sourceTagPath": "[MQTT Engine]oleoducto/TE-01/FQ_201",
           "tagType": "AtomicTag",
@@ -458,6 +481,14 @@
               "dataType": "Float4",
               "name": "Test_FT101",
               "opcItemPath": "[PS01]HRF7",
+              "opcServer": "Ignition OPC UA Server",
+              "tagType": "AtomicTag",
+              "valueSource": "opc"
+            },
+            {
+              "dataType": "Boolean",
+              "name": "Test_P101_Fault",
+              "opcItemPath": "[PS01]C11",
               "opcServer": "Ignition OPC UA Server",
               "tagType": "AtomicTag",
               "valueSource": "opc"
