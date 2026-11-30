@@ -21,6 +21,24 @@ flowchart LR
     GW --> HMI["Perspective HMI"]
 ```
 
+## Screenshots
+
+**Overview.** PS-01 transmitters and pumps through reusable faceplates, TE-01 values received over MQTT.
+
+![Overview](docs/images/overview.png)
+
+**Alarm state.** Only the value in alarm turns red (LT-101 above its High-High setpoint after both pumps stopped).
+
+![Alarm on LT-101](docs/images/alarm.png)
+
+**Leak test.** Injected 25 m³/h leak: the imbalance steps to ~25 m³/h, the persistence counter climbs every 2 s and the leak flag sets after 5 cycles. The negative dip at pump start is the one-cycle skew between the MQTT and Modbus readings; it does not count toward the leak.
+
+![Leak detection trend](docs/images/leak_trend.png)
+
+**Alarm table.** Events from the fault tests: pump fault and mismatch, leak, high discharge pressure, communication loss.
+
+![Alarm table](docs/images/alarm_table.png)
+
 ## What it covers
 
 - **Communications:** Modbus TCP driver with manual addressing (32-bit floats, coils, discrete inputs) and MQTT Engine with reference tags.
