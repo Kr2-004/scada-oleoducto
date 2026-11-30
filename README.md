@@ -29,6 +29,7 @@ flowchart LR
 - **History:** SQL historian on PostgreSQL with deadband compression, plus SQL queries for trends, aggregates, bad actors and data gaps.
 - **HMI:** Perspective overview with reusable faceplates driven by a tag path parameter, alarm table and trends.
 - **Scripting:** leak detection by flow balance (gateway timer + project library) and operator event logging through a Named Query.
+- **Security:** Operator, Engineer and Viewer roles enforced both in the HMI and in tag write permissions, mandatory login, audit log and HTTPS.
 - **Commissioning:** point-to-point check of every point and six fault tests (communication loss, MQTT loss, pump fault, leak, high pressure, low level).
 
 ## Repository
@@ -49,6 +50,7 @@ tags/        Tag and UDT exports (JSON)
 | [Naming convention](docs/02-naming-convention.md) | Tag hierarchy, ISA-5.1 IDs, UDT members, Modbus addresses, MQTT topics |
 | [I/O list](docs/03-io-list.md) | All 20 points with address, range, history and alarms |
 | [Alarm philosophy](docs/04-alarm-philosophy.md) | Priorities, standard settings and an alarm table with cause, consequence and operator action |
+| [Security](docs/06-security.md) | Purdue model, IEC 62443 zones and conduits, implemented controls and gaps vs. production |
 | [Improvement points](docs/05-improvements.md) | Findings from commissioning and what I would change for production |
 | [Point-to-point and fault tests](docs/point_to_point.xlsx) | Commissioning record with results (Spanish) |
 
@@ -73,4 +75,4 @@ All 12 points passed the point-to-point check and all applicable fault tests pas
 
 ## Scope
 
-This is a learning lab, not a production design. DNP3 was left out, the HMI is intentionally basic and the fixes found during commissioning are documented rather than implemented.
+This is a learning lab, not a production design. Everything runs on one machine, DNP3 was left out, the HMI is intentionally basic and the fixes found during commissioning are documented rather than implemented.
